@@ -1,7 +1,0 @@
-node_modules/
-.DS_Store
-.env
-*.log
-/public/portfolios/*
-!/public/portfolios/.gitkeep
-echo ".env" >> .gitignore

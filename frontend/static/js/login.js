@@ -1,5 +1,7 @@
-// API 기본 URL
-const API_BASE = "https://portfolio-backend-6op9.onrender.com";
+// API 기본 URL (로컬 개발 시 localhost, 배포 시 원격)
+const API_BASE = window.location.hostname === 'localhost'
+  ? 'http://localhost:3000'
+  : 'https://portfolio-backend-6op9.onrender.com';
 
 // 로그인 함수
 async function login() {

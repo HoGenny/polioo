@@ -1,5 +1,7 @@
 // API 기본 URL
-const API_BASE = "https://portfolio-backend-6op9.onrender.com";
+const API_BASE = window.location.hostname === 'localhost'
+  ? 'http://localhost:3000'
+  : 'https://portfolio-backend-6op9.onrender.com';
 
 // 회원가입 함수
 async function register() {

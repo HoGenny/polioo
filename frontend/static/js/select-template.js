@@ -23,7 +23,11 @@ async function submitTemplate() {
   data.template = selected;
 
   try {
-    const response = await fetch("https://portfolio-backend-6op9.onrender.com/api/portfolios", {
+    const apiBase = window.location.hostname === 'localhost'
+      ? 'http://localhost:3000'
+      : 'https://portfolio-backend-6op9.onrender.com';
+
+    const response = await fetch(`${apiBase}/api/portfolios`, {
       method: "POST",
       headers: {
         "Content-Type": "application/json"

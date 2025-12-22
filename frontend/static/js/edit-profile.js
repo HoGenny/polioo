@@ -1,4 +1,6 @@
-const API_BASE = "https://portfolio-backend-6op9.onrender.com"
+const API_BASE = window.location.hostname === 'localhost'
+  ? 'http://localhost:3000'
+  : 'https://portfolio-backend-6op9.onrender.com';
 const user = JSON.parse(localStorage.getItem("user"));
 if (!user || !user.username) {
   alert("로그인이 필요합니다.");

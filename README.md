@@ -4,7 +4,7 @@
 
 > v2 · 2026 · 개인 리빌드 &nbsp;|&nbsp; v1 · 2025.03 ~ 2025.06 · 4인 팀 · 백엔드 담당
 
-v1은 팀 프로젝트로 만든 정적 HTML + Express + S3 구조였습니다. 입력 폼과 결과물이 따로 놀고, 수정할 때마다 HTML을 다시 만들어 올려야 하는 점이 아쉬워 Next.js 하나로 다시 만들었습니다. 포트폴리오를 HTML 파일이 아니라 데이터로 저장하고, 같은 템플릿 컴포넌트로 편집 미리보기와 공개 페이지를 함께 그립니다. v1 코드는 [`legacy/`](legacy/)에 그대로 남겨 두었습니다.
+v1은 팀 프로젝트로 만든 정적 HTML + Express + S3 구조였습니다. 입력 폼과 결과물이 따로 놀고, 수정할 때마다 HTML을 다시 만들어 올려야 하는 점이 아쉬워 Next.js 하나로 다시 만들었습니다. 포트폴리오를 HTML 파일이 아니라 데이터로 저장하고, 같은 템플릿 컴포넌트로 편집 미리보기와 공개 페이지를 함께 그립니다. v1 코드는 [`v1.0.0` 태그](https://github.com/HoGenny/polioo/tree/v1.0.0)에서 그대로 볼 수 있습니다.
 
 ## 주요 기능
 
@@ -71,8 +71,7 @@ polioo/
 │       ├── service.ts               # 회원가입·로그인·CRUD 로직 (Next 없이 테스트 가능)
 │       ├── auth.ts, session.ts      # 비밀번호 해시, JWT 세션 쿠키
 │       └── store/                   # 저장소 인터페이스와 Memory·Mongo 구현
-├── tests/                           # Vitest
-└── legacy/                          # v1 (frontend, backend)
+└── tests/                           # Vitest
 ```
 
 ## API
@@ -93,7 +92,7 @@ polioo/
 
 ## v1과 달라진 점
 
-| | v1 (2025, 팀) | v2 (2026, 개인) |
+| | [v1](https://github.com/HoGenny/polioo/tree/v1.0.0) (2025, 팀) | v2 (2026, 개인) |
 | :--- | :--- | :--- |
 | 구조 | 정적 HTML + Express 서버 | Next.js 하나 |
 | 결과물 | 템플릿으로 HTML을 만들어 S3에 업로드 | 데이터만 저장하고 요청 때 템플릿으로 렌더링 |

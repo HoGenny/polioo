@@ -12,6 +12,7 @@ const eslintConfig = defineConfig([
     "out/**",
     "build/**",
     "next-env.d.ts",
+    // v1 로컬 잔여 파일 (.gitignore와 같음)
     "legacy/**",
   ]),
 ]);

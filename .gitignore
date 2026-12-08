@@ -21,10 +21,8 @@ next-env.d.ts
 # logs
 npm-debug.log*
 
-# legacy (v1)
-legacy/**/node_modules/
-legacy/backend/.env
-legacy/backend/public/uploads
+# v1 로컬 잔여 파일 (v1 코드는 v1.0.0 태그에 보존)
+/legacy/
 
 # misc
 .DS_Store

@@ -1,30 +1,32 @@
-# Dependencies
-node_modules/
-**/node_modules/
+# dependencies
+/node_modules
+/.pnp
+.pnp.*
 
-# Environment files
-.env
-.env.local
-.env.development
-.env.production
-.env.test
-backend/.env
-frontend/.env
+# next.js
+/.next/
+/out/
+/build
+next-env.d.ts
+*.tsbuildinfo
+.vercel
 
-# Logs
+# testing
+/coverage
+
+# env (.env.example은 커밋)
+.env*
+!.env.example
+
+# logs
 npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
 
-# Build outputs
-coverage/
-dist/
+# legacy (v1)
+legacy/**/node_modules/
+legacy/backend/.env
+legacy/backend/public/uploads
 
-# App uploads
-backend/public/uploads
-
-# macOS
+# misc
 .DS_Store
-
-# Editor
+*.pem
 .vscode/

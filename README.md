@@ -1,87 +1,103 @@
-<picture><source media="(prefers-color-scheme: dark)" srcset="docs/cover-dark.webp" /><img src="docs/cover-light.webp" width="100%" alt="Polioo: 입력만으로 만드는 포트폴리오 페이지. 폼 입력 → HTML 생성 → S3 배포 → 공개 링크" /></picture>
+# Polioo
 
-**폼에 내용을 입력하면 템플릿에 입혀 포트폴리오 HTML을 만들고, S3에 올려 바로 접속할 수 있는 주소를 주는 서비스입니다.**
+**칸을 채우는 동안 옆에서 포트폴리오 페이지가 완성되고, 발행하면 `/p/아이디` 주소 하나로 공유할 수 있는 서비스입니다.**
 
-> 2025.03 ~ 2025.06 · 4인 팀 · 백엔드 담당
+> v2 · 2026 · 개인 리빌드 &nbsp;|&nbsp; v1 · 2025.03 ~ 2025.06 · 4인 팀 · 백엔드 담당
 
-정적 프론트엔드에서 입력을 받고, Node.js·Express 백엔드가 MongoDB에 사용자와 포트폴리오 정보를 저장하며 완성된 HTML을 AWS S3에 올립니다. 저는 백엔드를 맡아 API와 HTML 생성·배포 로직을 구현했습니다.
-
-[서비스 사용해 보기](https://meek-medovik-7b99eb.netlify.app/) · [백엔드 (Render)](https://portfolio-backend-6op9.onrender.com)
+v1은 팀 프로젝트로 만든 정적 HTML + Express + S3 구조였습니다. 입력 폼과 결과물이 따로 놀고, 수정할 때마다 HTML을 다시 만들어 올려야 하는 점이 아쉬워 Next.js 하나로 다시 만들었습니다. 포트폴리오를 HTML 파일이 아니라 데이터로 저장하고, 같은 템플릿 컴포넌트로 편집 미리보기와 공개 페이지를 함께 그립니다. v1 코드는 [`legacy/`](legacy/)에 그대로 남겨 두었습니다.
 
 ## 주요 기능
 
-- **포트폴리오 작성:** 이름, 한 줄 소개, 기술 스택, 프로젝트, 사이드 퀘스트, 연락처를 입력하고 템플릿을 고릅니다.
-- **HTML 생성과 S3 배포:** 템플릿에 입력 내용을 넣어 정적 HTML을 만들고 S3 `portfolios/` 경로에 올립니다.
-- **포트폴리오 관리:** 목록 조회, 미리보기, 편집(HTML 교체), 삭제를 할 수 있습니다.
-- **계정 관리:** 회원가입, 로그인, 프로필(이름, 소개, 프로필 사진) 수정을 할 수 있습니다.
+- **실시간 미리보기 편집기:** 기본 정보, 기술, 프로젝트, 활동, 연락처를 입력하면 오른쪽 미리보기가 바로 바뀝니다. 데스크톱·모바일 폭을 바꿔 볼 수 있고, 작은 화면에서는 편집/미리보기 탭으로 나뉩니다.
+- **로그인 없이 시작:** 가입 전에도 바로 작성할 수 있고, 내용은 브라우저에 자동 저장됩니다. 저장하려고 가입하면 작성하던 내용이 그대로 이어집니다.
+- **템플릿 3종 + 강조색:** 미니멀, 볼드, 에디토리얼 템플릿과 강조색 6가지를 고를 수 있습니다. 템플릿은 컨테이너 쿼리로 만들어 편집기 미리보기와 실제 페이지에서 똑같이 반응합니다.
+- **발행과 공유:** 발행하면 `/p/<아이디>` 공개 페이지가 생기고, 비공개로 돌리면 바로 닫힙니다. 공개 페이지는 인쇄용 스타일이 있어 PDF로도 저장할 수 있습니다.
+- **대시보드:** 내 포트폴리오를 썸네일로 모아 보고 편집, 링크 복사, 삭제를 합니다.
 
 ## 기술 스택
 
 | 구분 | 사용 기술 |
 | :--- | :--- |
-| 프론트엔드 | HTML, CSS, JavaScript (Netlify 배포) |
-| 백엔드 | Node.js 20, Express (Render 배포) |
-| 데이터베이스 | MongoDB Atlas |
-| 스토리지 | AWS S3 |
+| 프레임워크 | Next.js 16 (App Router, Cache Components), React 19, TypeScript |
+| 스타일 | Tailwind CSS 4 |
+| 데이터베이스 | MongoDB Atlas, Mongoose |
+| 인증 | bcrypt 비밀번호 해시, JWT(jose) httpOnly 쿠키 세션 |
+| 검증 | zod (클라이언트·서버 같은 스키마 사용) |
+| 테스트 | Vitest, mongodb-memory-server |
+| 배포 | Vercel |
 
 ## 실행 방법
 
-1. **환경 변수 설정:** `backend/.env.example`을 복사해 `.env`를 만들고 값을 채웁니다.
+1. **환경 변수 설정:** `.env.example`을 복사해 `.env.local`을 만들고 값을 채웁니다.
 
    ```bash
-   cp backend/.env.example backend/.env
+   cp .env.example .env.local
    ```
 
    | 변수 | 설명 |
    | :--- | :--- |
-   | `PORT` | 서버 포트 (기본 3000) |
-   | `MONGODB_URI` | MongoDB 연결 문자열 |
-   | `AWS_REGION`, `AWS_ACCESS_KEY_ID`, `AWS_SECRET_ACCESS_KEY`, `S3_BUCKET_NAME` | S3 업로드용 AWS 설정 |
+   | `MONGODB_URI` | MongoDB 연결 문자열. 개발 중에는 비워 두면 메모리 저장소를 씁니다. |
+   | `AUTH_SECRET` | 세션 서명 키 (32자 이상, 프로덕션 필수) |
 
-2. **백엔드 실행**
+2. **개발 서버 실행**
 
    ```bash
-   cd backend
    npm install
-   npm start
+   npm run dev
    ```
 
-3. **프론트엔드 열기:** `npx serve frontend`처럼 정적 서버로 열거나 HTML 파일을 바로 열면 됩니다. 접속 주소가 localhost면 `http://localhost:3000`을, 아니면 Render 백엔드를 API 주소로 사용합니다.
+3. **테스트:** 서비스 로직을 메모리 저장소와 실제 MongoDB(mongodb-memory-server) 양쪽에서 같은 시나리오로 검사합니다.
+
+   ```bash
+   npm test
+   ```
 
 ## 폴더 구조
 
 ```text
 polioo/
-├── frontend/
-│   ├── index.html, login.html, signup.html     # 랜딩, 로그인, 회원가입
-│   ├── create-portfolio.html, select-template.html, edit-portfolio.html
-│   ├── mypage.html, edit-profile.html          # 발행 목록, 프로필 수정
-│   ├── template1~3.html                        # 템플릿 샘플
-│   └── static/                                 # css, js(API 연동, 로그인 상태 관리), images
-└── backend/
-    ├── server.js                               # Express 앱
-    ├── server1.js                              # 실험·백업용 진입점
-    ├── models/                                 # Portfolio, User 스키마
-    ├── utils/htmlGenerator.js, utils/templates/ # 템플릿에 데이터를 넣어 HTML 생성
-    ├── public/uploads/                         # 프로필 사진 업로드
-    └── .env.example
+├── src/
+│   ├── app/
+│   │   ├── page.tsx                 # 랜딩
+│   │   ├── editor/                  # 편집기 (?id=로 기존 포트폴리오 열기, ?sample=1로 예시 채우기)
+│   │   ├── dashboard/               # 내 포트폴리오 목록
+│   │   ├── p/[slug]/                # 공개 페이지
+│   │   ├── login/, signup/
+│   │   └── api/                     # auth, portfolios 라우트 핸들러
+│   ├── components/                  # 공용 UI, 헤더, 편집기
+│   ├── templates/                   # 미니멀·볼드·에디토리얼 템플릿
+│   └── lib/
+│       ├── portfolio.ts             # 포트폴리오 스키마(zod)와 예시 데이터
+│       ├── service.ts               # 회원가입·로그인·CRUD 로직 (Next 없이 테스트 가능)
+│       ├── auth.ts, session.ts      # 비밀번호 해시, JWT 세션 쿠키
+│       └── store/                   # 저장소 인터페이스와 Memory·Mongo 구현
+├── tests/                           # Vitest
+└── legacy/                          # v1 (frontend, backend)
 ```
 
 ## API
 
+모든 응답은 JSON이며, 포트폴리오 API는 로그인한 사용자 본인의 데이터만 다룹니다. 다른 사람의 포트폴리오 ID로 요청하면 404를 돌려줍니다.
+
 | 메서드 | 경로 | 하는 일 |
 | :--- | :--- | :--- |
-| `POST` | `/users/signup` | 회원가입 (아이디 중복 확인) |
-| `POST` | `/users/login` | 로그인 |
-| `PUT` | `/api/users/:username` | 프로필 수정 (이름, 소개, 프로필 사진) |
-| `POST` | `/upload-profile` | 프로필 사진 업로드 후 `/uploads/<파일>` 경로 반환 |
-| `POST` | `/api/portfolios` | 입력으로 HTML 생성 → S3 업로드 → MongoDB 기록 |
-| `GET` | `/api/portfolios?user=<username>` | 사용자별 목록과 썸네일 |
-| `GET` | `/api/portfolios/:filename` | S3에서 HTML 불러오기 |
-| `PUT` | `/api/portfolios/:filename` | S3의 HTML 덮어쓰기 |
-| `DELETE` | `/api/portfolios/:filename` | S3와 MongoDB에서 삭제 |
+| `POST` | `/api/auth/signup` | 회원가입 후 세션 쿠키 발급 |
+| `POST` | `/api/auth/login` | 로그인 |
+| `POST` | `/api/auth/logout` | 로그아웃 |
+| `GET` | `/api/auth/me` | 현재 사용자 |
+| `GET` | `/api/portfolios` | 내 포트폴리오 목록 |
+| `POST` | `/api/portfolios` | 새 포트폴리오 (주소는 아이디, 겹치면 `아이디-2`…) |
+| `GET` | `/api/portfolios/:id` | 하나 불러오기 |
+| `PUT` | `/api/portfolios/:id` | 수정, 발행/비공개 전환 |
+| `DELETE` | `/api/portfolios/:id` | 삭제 |
 
-## 참고
+## v1과 달라진 점
 
-- 백엔드는 MongoDB와 S3에 접근할 수 있는 네트워크 환경이 필요합니다.
-- 지금은 비밀번호를 평문으로 비교하는 개발용 구현입니다. 실제로 운영하려면 bcrypt 같은 해싱과 HTTPS를 적용해야 합니다.
+| | v1 (2025, 팀) | v2 (2026, 개인) |
+| :--- | :--- | :--- |
+| 구조 | 정적 HTML + Express 서버 | Next.js 하나 |
+| 결과물 | 템플릿으로 HTML을 만들어 S3에 업로드 | 데이터만 저장하고 요청 때 템플릿으로 렌더링 |
+| 수정 | HTML을 다시 생성해 교체 | 저장하면 공개 페이지에 바로 반영 |
+| 미리보기 | 템플릿 선택 후 별도 페이지 | 입력과 동시에 옆에서 갱신 |
+| 비밀번호 | 평문 비교 | bcrypt 해시 |
+| 테스트 | 없음 | 서비스 로직 단위 테스트 |

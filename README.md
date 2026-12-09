@@ -1,4 +1,4 @@
-# Polioo
+<picture><source media="(prefers-color-scheme: dark)" srcset="docs/cover-dark.webp" /><img src="docs/cover-light.webp" width="100%" alt="Polioo v2: 입력만으로 만드는 포트폴리오 페이지. 편집기와 실시간 미리보기, 미니멀·볼드·에디토리얼 템플릿, 모바일 공개 페이지. 내용 입력 → 디자인 선택 → 발행" /></picture>
 
 **칸을 채우는 동안 옆에서 포트폴리오 페이지가 완성되고, 발행하면 `/p/아이디` 주소 하나로 공유할 수 있는 서비스입니다.**
 

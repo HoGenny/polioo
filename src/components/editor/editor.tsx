@@ -118,11 +118,12 @@ export function Editor({ user, initial, sample }: Props) {
   const [restored, setRestored] = useState(start.restored);
 
   // 아직 서버에 없는 포트폴리오는 쓰는 대로 브라우저에 저장한다.
+  // 예시로 연 편집기는 직접 고치기 전까지 저장하지 않아, 써 두던 초안을 예시가 덮어쓰지 않게 한다.
   useEffect(() => {
-    if (id) return;
+    if (id || (sample && input === start.input)) return;
     const t = setTimeout(() => localStorage.setItem(DRAFT_KEY, JSON.stringify(input)), 400);
     return () => clearTimeout(t);
-  }, [id, input]);
+  }, [id, input, sample, start.input]);
 
   const dirty = JSON.stringify(input) !== savedJson;
   const errors = useMemo(() => errorsOf(input), [input]);

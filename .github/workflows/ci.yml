@@ -1,0 +1,30 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    env:
+      # 빌드 확인용 값. 실제 서비스 키는 Vercel 환경 변수에만 둔다.
+      AUTH_SECRET: ci-only-placeholder-secret-not-used-anywhere
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - name: 타입 생성 (PageProps 등)
+        run: npx next typegen
+      - name: 린트
+        run: npm run lint
+      - name: 타입 검사
+        run: npx tsc --noEmit
+      - name: 테스트
+        run: npm test
+      - name: 빌드
+        run: npm run build
